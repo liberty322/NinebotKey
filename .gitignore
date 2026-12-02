@@ -6,3 +6,8 @@ DerivedData/
 xcuserdata/
 *.xcuserstate
 __pycache__/
+android/.gradle/
+android/local.properties
+android/app/build/
+*.apk
+*.aab

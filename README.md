@@ -1,4 +1,4 @@
-# NinebotKey —— 九号车蓝牙凭证取证 App（iOS）
+# NinebotKey —— 九号车蓝牙凭证取证 App（iOS / Android）
 
 扫车 → 读认证参数 → **验证你手里的密码** 或 **配对生成新密码（按车上 P 键）** → 导出凭证 JSON。
 协议按 NinebotDashX / NinebotDash v1.3.1 的 Enc2 实现（AES-128 自定义 CTR + CBC-MAC）。
@@ -92,3 +92,10 @@ xcrun --sdk iphoneos swiftc -target arm64-apple-ios15.0 -parse-as-library \
 - FIPS-197 标准向量：`00112233…eeff` + key `000102…0f` → `69c4e0d86a7b0430d8cdb78070b4c55a` ✅
 - 200 组随机 key/block 与 pycryptodome 输出一致 ✅
 - 完整协议路径（PRE_COMM 13 字节 / AUTH 27 字节 / SET_PWD 29 字节）与 Python 参考实现逐字节一致 ✅
+
+## 7. Android 版
+
+`android/` 目录为原生 Kotlin + Jetpack Compose（Material 3）实现，支持 Android 8.0+（API 26+），功能与 iOS 版完全一致：
+
+- 本地构建：`cd android && ./gradlew testDebugUnitTest assembleDebug`，产物位于 `android/app/build/outputs/apk/debug/app-debug.apk`。
+- GitHub Actions：`.github/workflows/build-apk.yml` 会自动运行单元测试并打包上传 `NinebotKey-android-apk`。
